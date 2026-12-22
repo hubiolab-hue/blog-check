@@ -1,0 +1,9 @@
+{
+  "name": "blog-check",
+  "version": "1.0.0",
+  "private": true,
+  "description": "네이버 블로그 최근 글 검색 노출 진단 웹 서비스 (정적 페이지 + Vercel Serverless Functions)",
+  "engines": {
+    "node": ">=18"
+  }
+}

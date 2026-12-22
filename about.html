@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>서비스 소개 — 블로그 노출 진단</title>
+<meta name="description" content="블로그 노출 진단은 네이버 블로그 최근 글이 실제 검색에 나오는지 무료로 확인하는 도구입니다. 만든 이유, 진단 원리, 한계를 안내합니다.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://blog-check.vercel.app/about.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="블로그 노출 진단">
+<meta property="og:title" content="서비스 소개 — 블로그 노출 진단">
+<meta property="og:description" content="네이버 블로그 최근 글의 검색 노출 여부를 확인하는 무료 도구의 원리와 한계를 안내합니다.">
+<meta property="og:url" content="https://blog-check.vercel.app/about.html">
+<meta name="theme-color" content="#F6F7F9">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23111214'/%3E%3Ccircle cx='24' cy='24' r='9' fill='%235BD6A4'/%3E%3Ccircle cx='42' cy='42' r='9' fill='%23FF7B7B'/%3E%3Ccircle cx='42' cy='24' r='9' fill='%23FFB454'/%3E%3C/svg%3E">
+<style>
+:root {
+  --ground: #F6F7F9; --card: #FFFFFF; --fill: #F3F4F6; --text: #111214;
+  --quiet: #6B7078; --faint: #9AA0A8; --key: #111214; --on-key: #FFFFFF; --line: #E5E7EB;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ground: #101114; --card: #1B1D22; --fill: rgb(255 255 255 / .07); --text: #F4F5F7;
+    --quiet: #B6BAC4; --faint: #7E8490; --key: #F4F5F7; --on-key: #111214; --line: rgb(255 255 255 / .12);
+  }
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; background: var(--ground); color: var(--text);
+  font-family: Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  word-break: keep-all; overflow-wrap: break-word; -webkit-tap-highlight-color: transparent; }
+body { padding: 16px 16px calc(32px + env(safe-area-inset-bottom)); }
+.wrap { max-width: 720px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px; }
+.top-nav { padding: 4px 2px; font-size: 13px; }
+.top-nav a { color: var(--quiet); text-decoration: none; font-weight: 600; }
+.top-nav a:hover { text-decoration: underline; }
+.card { background: var(--card); border-radius: 20px; padding: 20px 18px; }
+h1 { margin: 0 0 6px; font-size: 22px; line-height: 1.3; font-weight: 700; letter-spacing: -0.02em; }
+.lead { margin: 0; font-size: 14px; line-height: 1.6; color: var(--quiet); }
+h2 { margin: 20px 0 6px; font-size: 15px; line-height: 1.4; font-weight: 700; letter-spacing: -0.01em; }
+h2:first-of-type { margin-top: 18px; }
+p, li { font-size: 14px; line-height: 1.7; color: var(--text); }
+p { margin: 0 0 8px; }
+ul, ol { margin: 0 0 8px; padding-left: 18px; }
+li { margin: 2px 0; }
+.card-sub { font-size: 13px; color: var(--quiet); line-height: 1.6; }
+.box { background: var(--fill); border-radius: 12px; padding: 12px 13px; font-size: 13px; line-height: 1.65; color: var(--text); margin: 8px 0; }
+a.inline { color: #2456C4; text-decoration: none; font-weight: 600; }
+@media (prefers-color-scheme: dark) { a.inline { color: #8FB4FF; } }
+a.inline:hover { text-decoration: underline; }
+.meta { font-size: 12px; color: var(--quiet); margin-top: 4px; }
+footer { padding: 6px 6px 0; text-align: center; font-size: 12px; color: var(--quiet); line-height: 1.6; }
+.foot-links { margin-top: 8px; display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 14px; }
+.foot-links a { color: var(--quiet); text-decoration: none; padding: 4px 0; }
+.foot-links a:hover { text-decoration: underline; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="top-nav"><a href="/">← 블로그 노출 진단으로 돌아가기</a></nav>
+
+  <main class="card">
+    <h1>서비스 소개</h1>
+    <p class="lead">블로그 노출 진단은 네이버 블로그에 글을 꾸준히 올리는 분들이 “내 글이 실제 검색에 나오고 있는지”를 무료로, 빠르게 확인할 수 있도록 만든 도구입니다.</p>
+
+    <h2>왜 만들었나요?</h2>
+    <p>네이버 블로그는 글을 발행해도 검색 결과에 바로 나타나지 않거나, 특정 시점부터 갑자기 검색에서 보이지 않는 경우가 있습니다. 하지만 내 블로그에 글이 수십·수백 개 쌓이면 최근 글 하나하나를 직접 제목으로 검색해 확인하기가 번거롭습니다. 원인이 설정 문제인지, 발행 패턴 때문인지, 단순히 반영이 늦은 것인지도 구분하기 어렵습니다.</p>
+    <p>블로그 노출 진단은 블로그 아이디 하나만 입력하면 최근 글 최대 20개를 자동으로 하나씩 검색해 보고, 노출 여부와 최근 발행 활동을 한 화면에 정리해 드립니다. 결과 화면과 함께 누락의 주요 원인과 복구 방법, 자주 묻는 질문도 안내하고 있어 처음 겪는 상황에서도 무엇을 점검해야 할지 알 수 있습니다.</p>
+
+    <h2>진단 원리</h2>
+    <div class="box">
+      <ol>
+        <li><strong>공개 RSS 읽기</strong> — 네이버 블로그가 공개 제공하는 RSS(<span style="font-family:monospace">rss.blog.naver.com/아이디.xml</span>)에서 블로그 제목과 최근 글 목록(최대 20개)을 가져옵니다.</li>
+        <li><strong>제목 그대로 검색하기</strong> — 각 글의 제목에서 따옴표·괄호 같은 기호를 정리한 뒤, 네이버 블로그 검색(<span style="font-family:monospace">search.naver.com</span>의 블로그 탭)에 넣어 결과 페이지를 확인합니다.</li>
+        <li><strong>노출 여부 판정</strong> — 검색 결과 HTML 안에 해당 블로그 주소와 글 번호가 있는지 확인합니다. 정확 검색(큰따옴표)에서 비어 있으면 일반 제목 검색으로 한 번 더 확인합니다.</li>
+        <li><strong>상태 분류</strong> — 결과에 보이면 <strong>검색에 나옴</strong>, 보이지 않지만 발행한 지 24시간이 지나지 않았으면 <strong>반영 대기</strong>, 그 외에는 <strong>나오지 않음</strong>, 응답이 정상적이지 않으면 <strong>확인 못 함</strong>으로 표시합니다.</li>
+        <li><strong>활동 통계</strong> — RSS의 발행 시각을 바탕으로 최근 30일 발행 수, 평균 발행 간격, 가장 최근 글 시각, 최근 8주 발행 막대를 계산해 보여 드립니다.</li>
+      </ol>
+    </div>
+
+    <h2>알아 두실 점과 한계</h2>
+    <ul>
+      <li>이 도구는 <strong>네이버(주)와 공식 제휴 관계가 없는 독립 도구</strong>이며, 네이버의 공식 진단 도구가 아닙니다.</li>
+      <li>네이버 검색 결과는 시간, 기기, 지역, 로그인 여부, 개인화 등에 따라 달라질 수 있습니다. 이 도구의 결과는 “글 제목으로 검색했을 때 내 블로그 글이 결과에 보이는지”를 확인하는 <strong>참고용 정보</strong>입니다.</li>
+      <li>검색 순위, 정확한 반영 시점, 블로그 품질 평가 등을 판정하거나 보장하지 않습니다.</li>
+      <li>네이버 검색 화면의 구조가 바뀌거나 일시적으로 요청이 제한되면 결과가 <strong>확인 못 함</strong>으로 표시될 수 있습니다. 잠시 후 다시 시도해 주세요.</li>
+      <li>비공개·이웃공개 글이나 RSS에 공개되지 않는 글은 진단 대상에 포함되지 않습니다.</li>
+      <li>진단 기록은 서버에 저장하지 않고, 사용 중인 브라우저의 localStorage에만 최근 5건을 남깁니다. (<a class="inline" href="/privacy.html">개인정보처리방침</a>)</li>
+    </ul>
+
+    <h2>문의</h2>
+    <p>기능 제안, 오류 제보, 제휴 문의는 <a class="inline" href="mailto:rabbitlabs808@gmail.com">rabbitlabs808@gmail.com</a> 또는 <a class="inline" href="/contact.html">문의 안내 페이지</a>를 확인해 주세요.</p>
+    <p class="meta">최종 수정: 2026년 12월 22일</p>
+  </main>
+
+  <footer>
+    <nav class="foot-links" aria-label="사이트 안내">
+      <a href="/">홈</a>
+      <a href="/about.html">서비스 소개</a>
+      <a href="/privacy.html">개인정보처리방침</a>
+      <a href="/terms.html">이용약관</a>
+      <a href="/contact.html">문의하기</a>
+    </nav>
+    <div>이 서비스는 네이버(주)와 공식 제휴 관계가 없는 독립 도구입니다.</div>
+  </footer>
+</div>
+</body>
+</html>
