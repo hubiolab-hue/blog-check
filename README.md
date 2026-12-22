@@ -3,11 +3,11 @@
 네이버 블로그 아이디만 입력하면 최근 글 최대 20개가 실제 네이버 블로그 검색에 나오는지 확인해 주는 무료 웹 서비스입니다.
 정적 페이지(HTML/CSS/JS)와 Vercel Serverless Functions(Node.js)로 구성되어 있습니다.
 
-- 라이브: https://blog-check.vercel.app
-- 소개: https://blog-check.vercel.app/about.html
-- 개인정보처리방침: https://blog-check.vercel.app/privacy.html
-- 이용약관: https://blog-check.vercel.app/terms.html
-- 문의: https://blog-check.vercel.app/contact.html
+- 라이브: https://blog-check-xi.vercel.app
+- 소개: https://blog-check-xi.vercel.app/about.html
+- 개인정보처리방침: https://blog-check-xi.vercel.app/privacy.html
+- 이용약관: https://blog-check-xi.vercel.app/terms.html
+- 문의: https://blog-check-xi.vercel.app/contact.html
 
 ## 구성
 

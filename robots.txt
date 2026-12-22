@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://blog-check.vercel.app/sitemap.xml
+Sitemap: https://blog-check-xi.vercel.app/sitemap.xml
