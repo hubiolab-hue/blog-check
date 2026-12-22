@@ -1041,7 +1041,7 @@ body {
         search_url: "https://search.naver.com/search.naver?ssc=tab.blog.all&query=" + encodeURIComponent(q)
       };
     });
-    var weekCounts = [1, 3, 2, 4, 1, 2, 3, 2];
+    var weekCounts = [0, 1, 1, 2, 3, 3, 4, 6];
     var nowDow = (now.getDay() + 6) % 7; // 월=0
     var weeks = weekCounts.map(function (cnt, i) {
       var w = 7 - i;
@@ -1064,8 +1064,8 @@ body {
       checked_at: "",
       activity: {
         total_rss: 20,
-        last_30_days: 6,
-        avg_gap_days: 2.6,
+        last_30_days: 16,
+        avg_gap_days: 2.4,
         latest_days_ago: 0.4,
         latest_label: "10시간 전",
         weeks: weeks
